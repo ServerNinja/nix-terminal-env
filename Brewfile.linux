@@ -33,7 +33,7 @@ brew 'gotop'
 brew "lsd"
 
 # neofetch
-brew "neofetch"
+#brew "neofetch"
 
 # System monitoring
 brew "btop"

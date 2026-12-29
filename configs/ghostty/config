@@ -30,9 +30,14 @@ font-family = "Hack Nerd Font Mono"
 font-size = 10.0
 
 # Opacity Configuration
-background-opacity = 0.9
+background-opacity = 0.82
 background-blur = 10
 
 # Follow the macOS light/dark appearance with built-in Ghostty themes.
 theme = light:Flexoki Light,dark:Lavandula
 window-theme = system
+
+# Match the desktop clipboard shortcuts.
+keybind = super+c=copy_to_clipboard:mixed
+keybind = super+v=paste_from_clipboard
+keybind = super+x=ignore

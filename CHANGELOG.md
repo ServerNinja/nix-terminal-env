@@ -25,6 +25,9 @@ whole: **major** for changes needing manual migration on each machine,
   command in Vim. Ctrl+E now moves to the end of the line so folder changes
   don't open Vim. Restart the shell or run `source ~/.zshrc`.
 
+- The NsCDE build guide now regenerates Autotools files before configuring so
+  Debian 13 builds use the installed Automake version.
+
 - `setup.sh` now installs the cyan Powerline theme alongside TPM and reloads
   the configuration if tmux is running. Re-run `./setup.sh` to apply the fix.
 

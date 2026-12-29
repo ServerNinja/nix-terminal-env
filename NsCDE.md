@@ -64,10 +64,13 @@ upstream repository:
 mkdir -p ~/src
 git clone https://github.com/NsCDE/NsCDE.git ~/src/NsCDE
 cd ~/src/NsCDE
-./configure
-make
+autoreconf -fi && ./configure && make
 sudo make install
 ```
+
+Run `sudo make install` only after the build succeeds. If an existing checkout
+fails with `aclocal-1.16: command not found`, run the build line above from that
+checkout. It regenerates the build files for the installed Automake version.
 
 Reboot after installation. At the LightDM login screen, choose the **NsCDE**
 session before logging in. If no session entry appears, consult the upstream
