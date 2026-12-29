@@ -7,10 +7,12 @@ export STARSHIP_PRESET="rainbow" # can be either "pastel", "tokyo-night", "rainb
 #######################################################################
 # MOTD Config
 #######################################################################
-# Pick your MOTD Type: "simple", "fancy", "ascii", "neofetch" or "none"
+# Pick your MOTD Type: "simple", "fancy", "red-gradient", "ascii", "neofetch" or "none"
 export MOTD_TYPE="fancy"
 
 #### Fancy MOTD - Using lolcat and figlet to display colorful message in ascii font
+# The "red-gradient" type shades the same message and font red from left to right
+# without requiring lolcat.
 # Font Examples: https://github.com/xero/figlet-fonts/blob/master/Examples.md
 export MOTD_FANCY_MESSAGE="ServerNinja"
 export MOTD_FANCY_FONT="Bloody.flf"

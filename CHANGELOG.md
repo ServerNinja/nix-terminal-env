@@ -10,6 +10,15 @@ whole: **major** for changes needing manual migration on each machine,
 
 ## [Unreleased]
 
+### Added
+
+- Added a `MOTD_TYPE="red-gradient"` option that renders the configured fancy
+  figlet message from dark to bright red, moving left to right, with a
+  plain-text fallback on terminals without 256-color support. Because
+  `.zsh_config_overrides` is
+  copied only on first setup, existing machines must set the new value in
+  `~/.zsh_config_overrides` directly, then run `source ~/.zshrc`.
+
 ### Fixed
 
 - In Dolphin's embedded terminal on Linux, use Ctrl+X Ctrl+E to edit the

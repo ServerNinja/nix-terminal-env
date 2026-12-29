@@ -13,6 +13,44 @@ if [ "${MOTD_TYPE}" = "fancy" ]; then
     else
       echo ${MOTD_MESSAGE}
     fi
+elif [ "${MOTD_TYPE}" = "red-gradient" ]; then
+    if command -v figlet >/dev/null 2>&1 && [ "$(tput colors 2>/dev/null)" -ge 256 ] 2>/dev/null; then
+        printf '%s\n' "${MOTD_FANCY_MESSAGE}" | figlet -w "$cols" -f "$HOME/.local/share/figlet-fonts/$MOTD_FANCY_FONT" | (
+            while IFS= read -r line; do
+                width=${#line}
+                column=0
+                previous_shade=0
+
+                while [ "$column" -lt "$width" ]; do
+                    if [ "$width" -gt 1 ]; then
+                        shade=$((1 + column * 4 / (width - 1)))
+                    else
+                        shade=3
+                    fi
+
+                    case "$shade" in
+                        1) color=52 ;;
+                        2) color=88 ;;
+                        3) color=124 ;;
+                        4) color=160 ;;
+                        *) color=196 ;;
+                    esac
+
+                    if [ "$shade" -ne "$previous_shade" ]; then
+                        printf '\033[38;5;%sm' "$color"
+                        previous_shade=$shade
+                    fi
+                    printf '%s' "${line:$column:1}"
+                    column=$((column + 1))
+                done
+
+                [ "$width" -eq 0 ] || printf '\033[0m'
+                printf '\n'
+            done
+        )
+    else
+      printf '%s\n' "${MOTD_MESSAGE}"
+    fi
 elif [ "${MOTD_TYPE}" = "ascii" ]; then
     echo $MOTD_ASCII_MESSAGE
 elif [ "${MOTD_TYPE}" = "simple" ]; then

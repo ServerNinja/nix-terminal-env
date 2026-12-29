@@ -27,7 +27,9 @@ Two files are **copied** (not symlinked) on first run so each machine can
 diverge without affecting others:
 
 - `~/.zsh_config_overrides` — set `CUST_PROMPT`, `STARSHIP_PRESET`, `MOTD_TYPE`,
-  and related vars to customise the shell prompt and MOTD per machine
+  and related vars to customise the shell prompt and MOTD per machine. Set
+  `MOTD_TYPE="red-gradient"` for a figlet banner shaded from dark to bright red
+  from left to right.
 - `~/.wezterm_overrides.lua` — machine-specific WezTerm settings (font size,
   opacity, etc.)
 

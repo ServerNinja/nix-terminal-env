@@ -51,3 +51,7 @@ brew "btop"
 
 # Deno (required for peek.nvim markdown preview)
 brew "deno"
+
+# FUSE-T + sshfs (required for Telepresence's --mount volume support)
+cask "macos-fuse-t/cask/fuse-t"
+cask "macos-fuse-t/cask/sshfs-fuse-t"
