@@ -52,7 +52,13 @@ bindkey -v
 # Edit command line directly in VIM
 autoload -U edit-command-line
 zle -N edit-command-line
-bindkey '^E' edit-command-line                   # Opens Vim to edit current command line
+# Dolphin sends Ctrl+E before clearing the prompt and sending cd.
+if [[ -r /proc/$PPID/comm && $(</proc/$PPID/comm) == dolphin ]]; then
+  bindkey '^E' end-of-line
+  bindkey '^X^E' edit-command-line
+else
+  bindkey '^E' edit-command-line
+fi
 
 
 # Search History
@@ -149,7 +155,7 @@ fi
 # Use nerd-ls for ls if installed; fall back to /bin/ls when passed a file path
 # (nerd-ls only handles directories and errors on plain files)
 if [ -L "$BREW_PREFIX/bin/nerd-ls" ] &> /dev/null; then
-  ls() {
+  function ls {
     local fallback=0
     for arg in "$@"; do
       [[ "$arg" == -* ]] && continue

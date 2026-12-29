@@ -12,6 +12,10 @@ whole: **major** for changes needing manual migration on each machine,
 
 ### Fixed
 
+- In Dolphin's embedded terminal on Linux, use Ctrl+X Ctrl+E to edit the
+  command in Vim. Ctrl+E now moves to the end of the line so folder changes
+  don't open Vim. Restart the shell or run `source ~/.zshrc`.
+
 - `setup.sh` now installs the cyan Powerline theme alongside TPM and reloads
   the configuration if tmux is running. Re-run `./setup.sh` to apply the fix.
 
