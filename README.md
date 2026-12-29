@@ -35,6 +35,32 @@ diverge without affecting others:
 
 Edit these directly on each machine after running `setup.sh`.
 
+#### Local colour schemes (X Bogota)
+
+**Ghostty** loads `~/.config/ghostty/config.ghostty` after the shared
+`config`. Add or replace the following line in `config.ghostty`, then reload
+Ghostty. Leave other settings out to inherit their shared values.
+
+```ini
+theme = X Bogota
+```
+
+**Neovim** needs its own [matching colour scheme](examples/x-bogota/x-bogota.lua).
+From the repo root, copy it into Neovim’s local data directory. The last
+command installs an optional [startup override](examples/x-bogota/local-theme.lua)
+that keeps X Bogota active in both light and dark mode. Skip that command
+to preview with `:colorscheme x-bogota` instead.
+
+```sh
+site="${XDG_DATA_HOME:-$HOME/.local/share}/nvim/site"
+mkdir -p "$site/colors" "$site/plugin"
+cp -i examples/x-bogota/x-bogota.lua "$site/colors/"
+cp -i examples/x-bogota/local-theme.lua "$site/plugin/"
+```
+
+Restart Neovim. To restore the shared defaults, remove the local Ghostty
+`theme` line and the copied `plugin/local-theme.lua`, then restart both apps.
+
 ## Install Dependencies
 
 ### macOS
